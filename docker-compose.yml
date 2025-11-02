@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: pg_peliculas
+    environment:
+      POSTGRES_DB: db_peliculas
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: reto4
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - peliculas-network
+
+volumes:
+  postgres_data:
+
+networks:
+  peliculas-network:
+    driver: bridge
